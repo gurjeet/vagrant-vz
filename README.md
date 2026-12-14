@@ -52,6 +52,9 @@ scripts/doctor
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "hako/ubuntu-26.04"
+  # box_url is necessary because this box image is not available at
+  # the default location (https://vagrantcloud.com/hako/ubuntu-26.04).
+  config.vm.box_url = "https://darkn3rd.github.io/hako/ubuntu-26.04.json"
 
   config.vm.provider :vz do |vz|
     vz.cpus      = 4
